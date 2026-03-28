@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders - Chaitanya Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/product.css?v=3">
+    <style>
+        .orders-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            min-height: 500px;
+        }
+
+        .orders-container h1 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .order-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .order-header {
+            background: #f0f2f2;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            color: #565959;
+            font-size: 0.9rem;
+        }
+
+        .order-header-group {
+            display: flex;
+            gap: 40px;
+        }
+
+        .header-item span {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-bottom: 3px;
+        }
+
+        .header-item strong {
+            color: #333;
+        }
+
+        .order-id {
+            text-align: right;
+        }
+
+        .order-items {
+            padding: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .item-details h4 {
+            color: #007185;
+            margin-bottom: 5px;
+        }
+
+        .item-details h4:hover {
+            color: #c7511f;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .status-pending {
+            background: #ffeeba;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #b8daff;
+            color: #004085;
+        }
+
+        .status-shipped {
+            background: #c3e6cb;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .no-orders h3 {
+            margin-top: 15px;
+            color: #111;
+        }
+    </style>
+    <script src="assets/js/security/security-bootstrap.js?v=1"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="deals.html">Today's Deals</a></li>
+            <li><a href="orders.html" class="active">Orders</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="orders-container">
+        <h1>Your Orders</h1>
+        <div id="orders-list">
+            <p class="loading-text">Loading your orders...</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="foot-panel1">Back to Top</div>
+        <div class="foot-panel4">
+            <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <!-- FIREBASE CONFIGURATION -->
+      <script src="assets/js/firebase-env.js"></script>
+      <script type="module" src="assets/js/firebase-config.js"></script>
+    <script src="assets/js/products.service.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/toast.js"></script>
+    <script src="assets/js/chat.js"></script>
+    <script src="assets/js/orders.js"></script>
+    <script defer src="assets/js/cart-badge.js"></script>
+
+</body>
+
+</html>

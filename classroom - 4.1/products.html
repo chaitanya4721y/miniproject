@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products</title>
+  <!-- <link href="product.css" rel="stylesheet"  /> -->
+  <link href="assets/css/product.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="assets/js/security/security-bootstrap.js?v=1"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="deals.html">Today's Deals</a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Product Section -->
+  <div class="products-page-container">
+    <aside class="filters-sidebar">
+      <h3>Filters</h3>
+
+      <div class="filter-section">
+        <h4>Category</h4>
+        <ul class="filter-list" id="category-filters">
+          <li><label><input type="radio" name="category" value="All" checked> All</label></li>
+          <li><label><input type="radio" name="category" value="Clothes"> Clothes</label></li>
+          <li><label><input type="radio" name="category" value="Health Care"> Health Care</label></li>
+          <li><label><input type="radio" name="category" value="Furniture"> Furniture</label></li>
+          <li><label><input type="radio" name="category" value="Electronics"> Electronics</label></li>
+          <li><label><input type="radio" name="category" value="Beauty Products"> Beauty Products</label></li>
+          <li><label><input type="radio" name="category" value="Pet Care"> Pet Care</label></li>
+          <li><label><input type="radio" name="category" value="Toys"> Toys</label></li>
+          <li><label><input type="radio" name="category" value="Fashion"> Fashion</label></li>
+          <li><label><input type="radio" name="category" value="School Accessories"> School Accessories</label></li>
+          <li><label><input type="radio" name="category" value="Cameras"> Cameras</label></li>
+          <li><label><input type="radio" name="category" value="Home & Kitchen"> Home & Kitchen</label></li>
+          <li><label><input type="radio" name="category" value="Sports & Fitness"> Sports & Fitness</label></li>
+          <li><label><input type="radio" name="category" value="Books & Media"> Books & Media</label></li>
+          <li><label><input type="radio" name="category" value="Garden & Outdoor"> Garden & Outdoor</label></li>
+          <li><label><input type="radio" name="category" value="Office Supplies"> Office Supplies</label></li>
+          <li><label><input type="radio" name="category" value="Baby Products"> Baby Products</label></li>
+        </ul>
+      </div>
+
+      <div class="filter-section">
+        <h4>Price Range</h4>
+        <div class="price-inputs">
+          <input type="number" id="min-price" placeholder="₹ Min" min="0">
+          <span>to</span>
+          <input type="number" id="max-price" placeholder="₹ Max" min="0">
+          <button id="apply-price-btn" class="sm-btn">Go</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Sort By</h4>
+        <select id="sort-select" style="width:100%; padding:5px;">
+          <option value="newest">Newest Arrivals</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Avg. Customer Review</option>
+        </select>
+      </div>
+    </aside>
+
+    <main class="product-container">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1 class="page-title">Results</h1>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <!-- 8 Skeleton Boxes to match homepage look -->
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+        <div class="product-card skeleton-box">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-link"></div>
+        </div>
+      </div>
+      <!-- Pagination Container (will be auto-inserted or we define it here) -->
+      <div id="pagination-controls" class="pagination"></div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <!-- FIREBASE CONFIGURATION -->
+    <script src="assets/js/firebase-env.js"></script>
+    <script type="module" src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/products.service.js"></script>
+  <script src="assets/js/reviews.service.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/chat.js?v=3"></script>
+  <script src="assets/js/recently-viewed.js"></script>
+  <script src="assets/js/comparison.js"></script>
+  <script src="assets/js/products-page.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script defer src="assets/js/cart-badge.js"></script>
+
+</body>
+
+</html>

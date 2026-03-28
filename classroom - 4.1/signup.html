@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Chaitanya Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/product.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-container h2 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #a6a6a6;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            box-shadow: 0 0 5px rgba(228, 121, 17, 0.5);
+            border-color: #e77600;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f0c14b;
+            border: 1px solid #a88734;
+            border-radius: 4px;
+            color: #111;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+        }
+
+        .auth-btn:hover {
+            background: #f4d078;
+        }
+
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: #0066c0;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .message-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: none;
+            text-align: center;
+        }
+
+        .message-box.error {
+            display: block;
+            background-color: #fdf3f5;
+            color: #d0021b;
+            border: 1px solid #eaeded;
+            border-left: 5px solid #d0021b;
+        }
+
+        .message-box.success {
+            display: block;
+            background-color: #f1f8e9;
+            color: #2e7d32;
+            border: 1px solid #c5e1a5;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .toggle-password {
+            margin-top: 5px;
+            background: none;
+            border: none;
+            color: #0066c0;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+            text-align: right;
+            display: block;
+            width: 100%;
+        }
+    </style>
+    <script src="assets/js/security/security-bootstrap.js?v=1"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="deals.html">Today's Deals</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-container">
+        <h2>Create Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">Your name</label>
+                <input type="text" id="name" placeholder="First and last name" required />
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="" required />
+            </div>
+
+            <div class="form-group">
+                <label for="status">Preferred Status</label>
+                <input type="text" id="status" placeholder="e.g. Gold, Premium" />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="At least 6 characters" />
+                <button type="button" class="toggle-password" id="toggle-password">Show Password</button>
+            </div>
+
+            <button type="submit" class="auth-btn" id="signup-btn">Create your Chaitanya Mart account</button>
+            <div id="message" class="message-box"></div>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="foot-panel1">Back to Top</div>
+        <div class="foot-panel2">
+            <ul>
+                <p>Get to Know Us</p>
+                <a>Careers</a>
+                <a>Blog</a>
+                <a>About Chaitanya Mart</a>
+                <a>Investor Relations</a>
+                <a>Chaitanya Mart Devices</a>
+                <a>Chaitanya Mart Science</a>
+            </ul>
+        </div>
+        <div class="foot-panel3">
+            <div class="logo">Chaitanya Mart</div>
+        </div>
+        <div class="foot-panel4">
+            <div class="pages">
+                <a>Conditions of Use</a>
+                <a>Privacy Notice</a>
+                <a>Your Ads Privacy Choices</a>
+            </div>
+            <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+        </div>
+    </footer>
+
+
+    <script src="assets/js/config.js"></script>
+    <!-- FIREBASE CONFIGURATION -->
+    <script src="assets/js/firebase-env.js"></script>
+    <script type="module" src="assets/js/firebase-config.js"></script>
+    <script src="assets/js/navbar.js"></script>
+
+    <script defer src="assets/js/signup.js"></script>
+</body>
+
+</html>

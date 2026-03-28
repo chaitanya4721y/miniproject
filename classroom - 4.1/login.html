@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - Chaitanya Mart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <style>
+    .auth-container {
+      max-width: 350px;
+      margin: 40px auto;
+      padding: 26px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      /* Chaitanya Mart login box style */
+    }
+
+    .auth-container h1 {
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 5px;
+      color: #111;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #a6a6a6;
+      border-radius: 4px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      box-shadow: 0 0 5px rgba(228, 121, 17, 0.5);
+      border-color: #e77600;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      background: #f0c14b;
+      border: 1px solid #a88734;
+      border-radius: 4px;
+      color: #111;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+    }
+
+    .auth-btn:hover {
+      background: #f4d078;
+    }
+
+    .divider {
+      margin: 20px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .divider::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 1px solid #e7e7e7;
+      z-index: 1;
+    }
+
+    .divider-text {
+      background: #fff;
+      padding: 0 10px;
+      color: #767676;
+      font-size: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .create-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #e7e9ec;
+      border: 1px solid #adb1b8;
+      border-radius: 4px;
+      color: #111;
+      font-size: 13px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+    }
+
+    .create-btn:hover {
+      background: #dfe1e5;
+    }
+
+    .message-box {
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .message-box.error {
+      display: block;
+      border: 1px solid #d0021b;
+      border-left: 5px solid #d0021b;
+      /* Chaitanya Mart Error Style */
+    }
+
+    .message-box h4 {
+      color: #c40000;
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-password {
+      margin-top: 5px;
+      background: none;
+      border: none;
+      color: #0066c0;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0;
+      text-align: right;
+      display: block;
+      width: 100%;
+    }
+
+    .spinner {
+      display: none;
+      margin: 10px auto;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #f0c14b;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <script src="assets/js/security/security-bootstrap.js?v=1"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="deals.html">Today's Deals</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html" class="active">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-container">
+    <h1>Sign in</h1>
+
+    <div id="error" class="message-box error" style="display:none">
+      <!-- Dynamic error content -->
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email or mobile phone number</label>
+      <input type="email" id="email" required />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+      <button type="button" class="toggle-password" onclick="togglePassword()">Show</button>
+    </div>
+
+    <button onclick="login()" class="auth-btn" id="loginBtn">Sign in</button>
+    <div class="spinner" id="spinner"></div>
+
+    <div class="divider">
+      <span class="divider-text">New to Chaitanya Mart?</span>
+    </div>
+
+    <a href="signup.html" class="create-btn">Create your Chaitanya Mart account</a>
+  </div>
+
+  <footer>
+    <div class="foot-panel1">Back to Top</div>
+    <div class="foot-panel2">
+      <ul>
+        <p>Get to Know Us</p>
+        <a>Careers</a>
+        <a>Blog</a>
+        <a>About Chaitanya Mart</a>
+        <a>Investor Relations</a>
+        <a>Chaitanya Mart Devices</a>
+        <a>Chaitanya Mart Science</a>
+      </ul>
+    </div>
+    <div class="foot-panel3">
+      <div class="logo">Chaitanya Mart</div>
+    </div>
+    <div class="foot-panel4">
+      <div class="pages">
+        <a>Conditions of Use</a>
+        <a>Privacy Notice</a>
+        <a>Your Ads Privacy Choices</a>
+      </div>
+      <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <!-- FIREBASE CONFIGURATION -->
+    <script src="assets/js/firebase-env.js"></script>
+    <script type="module" src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+
+</html>

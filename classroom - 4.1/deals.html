@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Deals - Chaitanya Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/product.css?v=3">
+    <style>
+        .deals-header {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .flash-sale-banner {
+            background: linear-gradient(45deg, #b12704, #c45500);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .countdown-timer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 1.4rem;
+        }
+
+        .deal-badge {
+            background-color: #cc0c39;
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 2px;
+            margin-right: 5px;
+        }
+    </style>
+    <script src="assets/js/security/security-bootstrap.js?v=1"></script>
+</head>
+
+<body>
+    <script src="assets/js/config.js"></script>
+    <!-- FIREBASE CONFIGURATION -->
+      <script src="assets/js/firebase-env.js"></script>
+      <script type="module" src="assets/js/firebase-config.js"></script>
+    <script src="assets/js/products.service.js"></script>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="deals.html" class="active">Today's Deals</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="flash-sale-banner">
+        <span>⚡ FLASH SALE ENDS IN: </span>
+        <div id="countdown" class="countdown-timer">00:00:00</div>
+    </div>
+
+    <div class="products-page-container">
+        <!-- Sidebar -->
+        <aside class="filters-sidebar">
+            <h3>Deal Type</h3>
+            <!-- Simple filter links -->
+            <ul style="list-style:none; padding:0; line-height:2;">
+                <li><a href="#" class="active-filter" style="font-weight:bold; color:#cc0c39;">All Deals</a></li>
+                <li><a href="#">Lightning Deals</a></li>
+                <li><a href="#">Savings & Sales</a></li>
+                <li><a href="#">Prime Early Access</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="products-main" style="width:100%;">
+            <div class="products-header">
+                <h1>Today's Deals</h1>
+                <p>Shop daily deals and limited-time offers.</p>
+            </div>
+
+            <div class="product-grid" id="deals-grid">
+                <!-- 8 Skeleton Cards for initial load -->
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="foot-panel1">Back to Top</div>
+        <div class="foot-panel4">
+            <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/toast.js"></script>
+    <script src="assets/js/chat.js"></script>
+    <script defer src="assets/js/cart-badge.js"></script>
+    <script defer src="assets/js/deals.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script defer src="assets/js/cart-badge.js"></script>
+
+</body>
+
+</html>

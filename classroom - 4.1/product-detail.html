@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Chaitanya Mart</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Reuse existing CSS where possible or create new -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/product.css">
+    <script src="assets/js/security/security-bootstrap.js?v=1"></script>
+    <style>
+        /* Specific styles for detail page if not in product.css */
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #fff;
+        }
+
+        .product-image-section img {
+            width: 100%;
+            max-width: 400px;
+            max-height: 400px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .product-info-section h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-info-section .meta-info {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .product-info-section .price {
+            font-size: 1.5rem;
+            color: #B12704;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .product-info-section .description {
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .product-actions {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 300px;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .add-to-cart-btn {
+            background-color: #ffd814;
+            border-color: #fcd200;
+        }
+
+        .buy-now-btn {
+            background-color: #fa8900;
+            border-color: #ca6f01;
+            color: white;
+            /* Often black text on yellow, but can be white on orange */
+        }
+
+        /* Loading state */
+        .loading-container {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar (Copy from index.html/products.html logic or reusable header if we had one) -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html" class="logo">
+                <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+            </a>
+        </div>
+        <div class="nav-address border">
+            <p class="add-first">Deliver to</p>
+            <div class="add-icon">
+                <i class="fa-solid fa-location-pin"></i>
+                <p class="add-sec">India</p>
+            </div>
+        </div>
+
+        <div class="nav-search">
+            <select class="search-select">
+                <option>All</option>
+            </select>
+            <input placeholder="Search Chaitanya Mart" class="search-input">
+            <div class="search-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+
+        <div class="nav-singin border">
+            <p><span>Hello, sign in</span></p>
+            <p class="nav-second">Account & Lists</p>
+        </div>
+
+        <a href="orders.html" class="nav-return border" style="text-decoration:none; color:white;">
+            <p><span>Returns</span></p>
+            <p class="nav-second">& Orders</p>
+        </a>
+
+        <div class="nav-cart border">
+            <a href="cart.html" style="text-decoration: none; color: white;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart <span id="cart-count"
+                    style="background:#f08804; color:#111; padding:0 6px; border-radius:10px; font-size:12px; font-weight:700">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Main Product Skeleton -->
+        <div class="skeleton-detail-container">
+            <div class="skeleton-detail-left">
+                <div class="skeleton skeleton-detail-img"></div>
+            </div>
+            <div class="skeleton-detail-right">
+                <div class="skeleton skeleton-detail-title"></div>
+                <div class="skeleton skeleton-detail-meta"></div>
+                <div class="skeleton skeleton-detail-price"></div>
+                <div class="skeleton skeleton-detail-desc"></div>
+                <div class="skeleton" style="height: 40px; width: 150px; border-radius: 20px; margin-top:20px;"></div>
+                <!-- Add to cart btn -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Simplified) -->
+    <footer>
+        <div class="foot-panel1">Back to Top</div>
+        <div class="foot-panel4">
+            <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/config.js"></script>
+    <!-- FIREBASE CONFIGURATION -->
+      <script src="assets/js/firebase-env.js"></script>
+      <script type="module" src="assets/js/firebase-config.js"></script>
+    <script src="assets/js/products.service.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/toast.js"></script>
+    <script src="assets/js/chat.js?v=3"></script>
+    <script src="assets/js/recently-viewed.js"></script>
+    <script src="assets/js/comparison.js"></script>
+    <script src="assets/js/reviews.service.js"></script>
+    <script src="assets/js/product-detail.js"></script>
+    <script src="assets/js/cart.js"></script> <!-- for add-to-cart listener logic overlay if needed -->
+    <script defer src="assets/js/cart-badge.js"></script>
+
+</body>
+
+</html>

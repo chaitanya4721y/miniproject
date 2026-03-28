@@ -1,0 +1,368 @@
+/* Payment Simulation Styles */
+.payment-section {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.payment-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+/* Payment Methods Selection */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-method-option {
+    border: 1px solid #d5d9d9;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.payment-method-option.selected {
+    border-color: #e77600;
+    background-color: #fcf5ee;
+    box-shadow: 0 0 3px 0 #e77600 inset;
+}
+
+.payment-method-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    cursor: pointer;
+}
+
+.payment-method-header input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #e77600;
+    transform: scale(1.2);
+}
+
+.payment-method-header span {
+    font-weight: 500;
+    color: #111;
+}
+
+.payment-icons {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+}
+
+.payment-icon {
+    height: 24px;
+    width: auto;
+    opacity: 0.8;
+}
+
+/* Payment Details Forms */
+.payment-details {
+    display: none;
+    padding: 15px;
+    background-color: white;
+    border-top: 1px solid #f0f0f0;
+    animation: slideDown 0.3s ease;
+}
+
+.payment-method-option.selected .payment-details {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card Form */
+.card-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.card-input-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.card-input-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+}
+
+.card-input-group input {
+    padding: 10px;
+    border: 1px solid #a6a6a6;
+    border-radius: 3px;
+    font-size: 14px;
+    width: 100%;
+    transition: box-shadow 0.2s;
+}
+
+.card-input-group input:focus {
+    border-color: #e77600;
+    box-shadow: 0 0 3px 2px rgba(228, 121, 17, 0.5);
+    outline: none;
+}
+
+/* UPI Section */
+.upi-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.upi-qr-wrapper {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.upi-qr-placeholder {
+    width: 150px;
+    height: 150px;
+    background-color: #f5f5f5;
+    background-image:
+        linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000),
+        linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    opacity: 0.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.upi-qr-placeholder::after {
+    content: "QR CODE";
+    position: absolute;
+    color: #333;
+    font-weight: bold;
+    font-size: 12px;
+    opacity: 1;
+    background: white;
+    padding: 5px;
+}
+
+.upi-id-display {
+    font-family: monospace;
+    background: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px dashed #999;
+}
+
+/* Simulated Processing Overlay */
+.payment-processing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #f08804;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.processing-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 10px;
+}
+
+.processing-subtext {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Success Modal Styles */
+.payment-success-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    z-index: 10000;
+    max-width: 400px;
+    width: 90%;
+    border: 1px solid #e0e0e0;
+}
+
+.success-icon-circle {
+    width: 80px;
+    height: 80px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+.success-icon-circle i {
+    font-size: 40px;
+    color: white;
+}
+
+.success-title {
+    font-size: 24px;
+    color: #111;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.transaction-details {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.transaction-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.transaction-label {
+    color: #666;
+}
+
+.transaction-value {
+    font-weight: 600;
+    color: #111;
+}
+
+.academic-disclaimer {
+    font-size: 12px;
+    color: #888;
+    margin-top: 20px;
+    font-style: italic;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* Dark Mode Support */
+body.dark-mode .payment-method-option {
+    border-color: #3a4553;
+    background-color: transparent;
+}
+
+body.dark-mode .payment-method-option.selected {
+    border-color: #e77600;
+    background-color: rgba(231, 118, 0, 0.1);
+}
+
+body.dark-mode .payment-method-header span,
+body.dark-mode .payment-title,
+body.dark-mode .card-input-group label {
+    color: #ddd;
+}
+
+body.dark-mode .payment-details {
+    background-color: #232f3e;
+    border-top-color: #3a4553;
+}
+
+body.dark-mode .card-input-group input {
+    background-color: #333;
+    border-color: #555;
+    color: white;
+}
+
+body.dark-mode .payment-processing-overlay {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+body.dark-mode .processing-text {
+    color: #fff;
+}
+
+body.dark-mode .payment-success-modal {
+    background: #232f3e;
+    border-color: #3a4553;
+}
+
+body.dark-mode .success-title,
+body.dark-mode .transaction-value {
+    color: white;
+}
+
+body.dark-mode .transaction-details {
+    background: #1a2430;
+}
+
+body.dark-mode .transaction-label {
+    color: #aaa;
+}
+
+body.dark-mode .upi-qr-wrapper {
+    background: #fff;
+    /* QR should remain white for contrast usually, or invert */
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .card-form {
+        grid-template-columns: 1fr;
+    }
+}

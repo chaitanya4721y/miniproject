@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Seed Firestore Database</title>
+</head>
+
+<body>
+    <h1>Seeding Firestore Database... check console!</h1>
+    <div id="status">Starting...</div>
+
+    <script src="../assets/js/firebase-env.js"></script>
+    <script type="module" src="../assets/js/firebase-config.js"></script>
+    <script type="module">
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        async function seedDatabase() {
+            const statusDiv = document.getElementById('status');
+            try {
+                // Wait for firebase to be initialized by firebase-config.js
+                while (!window.db || !window.auth) {
+                    await new Promise(r => setTimeout(r, 100));
+                }
+
+                // Wait for auth state to resolve initially
+                await new Promise(resolve => {
+                    const unsubscribe = window.auth.onAuthStateChanged(user => {
+                        unsubscribe();
+                        resolve(user);
+                    });
+                });
+
+                if (!window.auth.currentUser || window.auth.currentUser.email !== 'admin@internal.store') {
+                    statusDiv.innerHTML = '❌ <b>Access Denied:</b> You must be logged in as <code>admin@internal.store</code> to seed the database.<br><br><a href="../login.html" style="color: blue; text-decoration: underline;">Go to Login</a>';
+                    statusDiv.style.color = "red";
+                    console.error("Access Denied: Not logged in as admin");
+                    return;
+                }
+
+                statusDiv.innerText = ('Fetching seed data...');
+                console.log("Fetching ../data/indian_products_seed.json...");
+                const response = await fetch('../data/indian_products_seed.json');
+                const products = await response.json();
+
+                statusDiv.innerText = (`Found ${products.length} products. Starting upload...`);
+                console.log(`Found ${products.length} products. Seeding to Firestore...`);
+
+                let count = 0;
+                // Process in batches or sequentially
+                for (const product of products) {
+                    const productId = String(product.id);
+                    // Add standard fields that the UI might expect if missing
+                    const docData = {
+                        ...product,
+                        created_at: new Date().toISOString()
+                    };
+
+                    await setDoc(doc(window.db, "products", productId), docData);
+                    count++;
+                    statusDiv.innerText = (`Uploaded ${count}/${products.length}: ${product.title}`);
+                    console.log(`Uploaded ${count}/${products.length}: ${product.title}`);
+                }
+
+                statusDiv.innerText = ('✅ SEEDING COMPLETE! All 400 products updated.');
+                statusDiv.style.color = "green";
+                console.log("✅ SEEDING COMPLETE!");
+            } catch (error) {
+                console.error("Error during seeding:", error);
+                statusDiv.innerText = ('❌ Error: ' + error.message);
+                statusDiv.style.color = "red";
+            }
+        }
+
+        // Start seeding after a short delay to ensure scripts are loaded
+        setTimeout(seedDatabase, 1000);
+    </script>
+</body>
+
+</html>
